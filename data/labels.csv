@@ -1,0 +1,17 @@
+video,frame_debut,frame_fin,classe
+F1_course_a1,10,94,1
+F1_course_a2,10,76,1
+F1_course_a3,10,100,1
+F1_immobile_a2,10,136,2
+F1_marche1_a3,10,120,0
+F1_marche2_a1,10,137,0
+F1_marche_lent_a2,10,147,0
+F1_marche_vite_a2,10,160,0
+F2_course_a1,10,83,1
+F2_course_a2,10,71,1
+F2_course_a3,10,72,1
+F2_immobile_a2,10,148,2
+F2_marche1_a3,10,147,0
+F2_marche2_a1,10,134,0
+F2_marche_lent_a2,10,124,0
+F2_marche_vite_a2,10,90,0

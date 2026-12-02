@@ -1,23 +1,53 @@
-"""common.py : fonctions partagées (contrat d'interface)."""
+"""common.py : fonctions partagées (PoseLandmarker, API Tasks)."""
+from pathlib import Path
 import cv2
 import numpy as np
 import mediapipe as mp
+from mediapipe.tasks import python as mp_python
+from mediapipe.tasks.python import vision
 
-_pose = None
+MODEL_PATH = str(Path(__file__).parent / "models" / "pose_landmarker_lite.task")
+_landmarker = None
+_last_ts = -1
 
 
-def extract_keypoints(frame_bgr) -> np.ndarray | None:
-    """Image OpenCV (BGR) -> squelette (33, 3) = x, y, visibilité, ou None si personne."""
-    global _pose
-    if _pose is None:
-        _pose = mp.solutions.pose.Pose(
-            static_image_mode=False, model_complexity=1, smooth_landmarks=True,
-            min_detection_confidence=0.5, min_tracking_confidence=0.5)
-    res = _pose.process(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
+def reset_detector():
+    """À appeler au début de chaque nouvelle vidéo (les timestamps repartent de 0)."""
+    global _landmarker, _last_ts
+    if _landmarker is not None:
+        _landmarker.close()
+    _landmarker = None
+    _last_ts = -1
+
+
+def _get_landmarker():
+    global _landmarker
+    if _landmarker is None:
+        options = vision.PoseLandmarkerOptions(
+            base_options=mp_python.BaseOptions(model_asset_path=MODEL_PATH),
+            running_mode=vision.RunningMode.VIDEO,
+            num_poses=1,
+            min_pose_detection_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+        _landmarker = vision.PoseLandmarker.create_from_options(options)
+    return _landmarker
+
+
+def extract_keypoints(frame_bgr, timestamp_ms=None) -> np.ndarray | None:
+    """Image BGR -> (33, 3) = x, y, visibilité, ou None si personne."""
+    global _last_ts
+    ts = _last_ts + 33 if timestamp_ms is None else int(timestamp_ms)
+    ts = max(ts, _last_ts + 1)          # le timestamp doit être strictement croissant
+    _last_ts = ts
+    rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+    img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+    res = _get_landmarker().detect_for_video(img, ts)
     if not res.pose_landmarks:
         return None
-    return np.array([[l.x, l.y, l.visibility] for l in res.pose_landmarks.landmark],
-                    dtype=np.float32)
+    lms = res.pose_landmarks[0]
+    return np.array([[l.x, l.y, l.visibility if l.visibility is not None else 1.0]
+                     for l in lms], dtype=np.float32)
 
 
 def hip_center(kp: np.ndarray) -> tuple[float, float]:
