@@ -1,0 +1,4 @@
+split,marche,course,immobile,chute,total
+train,69,26,22,0,117
+val,32,6,0,0,38
+test,19,6,24,0,49

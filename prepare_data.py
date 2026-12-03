@@ -9,6 +9,15 @@ CLASSES = {"marche": 0, "course": 1, "immobile": 2, "chute": 3}
 out_dir = Path("data/keypoints"); out_dir.mkdir(parents=True, exist_ok=True)
 rows = []
 
+def plage_detectee(kps, trou_max=5):
+    """Premier et dernier indice du plus long passage où la personne est détectée."""
+    idx = np.flatnonzero(~np.isnan(kps[:, :, 0]).all(axis=1))
+    if len(idx) == 0:
+        return None
+    blocs = np.split(idx, np.flatnonzero(np.diff(idx) > trou_max + 1) + 1)
+    bloc = max(blocs, key=len)
+    return int(bloc[0]), int(bloc[-1])
+
 for video in sorted(Path("data/raw").glob("*.mp4")):
     npy = out_dir / f"{video.stem}.npy"
     cap = cv2.VideoCapture(str(video))
@@ -38,8 +47,12 @@ for video in sorted(Path("data/raw").glob("*.mp4")):
     elif classe == "chute":
         print(f"{video.name} ({n} images) : à étiqueter à la main")
     else:
-        marge = int(fps / 3)                 # ~10 images de marge (clips courts)
-        rows.append([video.stem, marge, n - 1 - marge, CLASSES[classe]])
+        plage = plage_detectee(np.load(npy))
+        marge = 5                            # on retire l'entrée et la sortie du champ
+        if plage is None or plage[1] - plage[0] + 1 - 2 * marge < 30:
+            print(f"{video.name} : moins de 30 images utiles, ignorée")
+        else:
+            rows.append([video.stem, plage[0] + marge, plage[1] - marge, classe])
     print(video.name, n, "images")
 
 with open("data/labels.csv", "w", newline="", encoding="utf-8") as f:

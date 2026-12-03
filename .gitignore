@@ -4,3 +4,7 @@ data/raw/
 __pycache__/
 outputs/
 models/*.task
+
+data/raw/
+*.mp4
+__pycache__/
