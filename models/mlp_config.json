@@ -1,0 +1,21 @@
+{
+  "format": "numpy npz (MLP from scratch)",
+  "poids": "models/mlp.npz",
+  "entree": "séquence (30, 66) -> 135 caractéristiques de mouvement",
+  "input_dim": 135,
+  "seq_len": 30,
+  "n_features": 66,
+  "layers": [
+    135,
+    64,
+    32,
+    4
+  ],
+  "activation": "relu",
+  "classes": [
+    "marche",
+    "course",
+    "immobile",
+    "chute"
+  ]
+}
