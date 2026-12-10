@@ -3,8 +3,8 @@ from collections import deque
 
 DEFAULT_CFG = {
     # unités de vitesse = celles du tracker (m/s si px_per_m est fourni)
-    "v_course": 2.2,  "course_s": 0.5,
-    "v_still": 0.15,  "still_s": 5.0, "still_only_in_zone": False,
+    "v_course": 1.3,  "course_s": 0.5,
+    "v_still": 0.10,  "still_s": 2.0, "still_only_in_zone": False,
     "intrusion_s": 0.5,
     "fall_angle": 60.0, "fall_drop": 0.5, "fall_window_s": 1.0, "fall_cooldown_s": 3.0,
     "min_visibility": 0.5,
