@@ -2,9 +2,5 @@
 data/raw/
 *.mp4
 __pycache__/
-outputs/
+*.pyc
 models/*.task
-
-data/raw/
-*.mp4
-__pycache__/

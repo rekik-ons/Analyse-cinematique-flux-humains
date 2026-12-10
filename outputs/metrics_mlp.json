@@ -1,0 +1,226 @@
+{
+  "train": {
+    "accuracy": 0.991,
+    "f1_macro_classes_presentes": 0.986,
+    "par_classe": {
+      "marche": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 69
+      },
+      "course": {
+        "precision": 1.0,
+        "rappel": 0.962,
+        "f1": 0.98,
+        "support": 26
+      },
+      "immobile": {
+        "precision": 0.957,
+        "rappel": 1.0,
+        "f1": 0.978,
+        "support": 22
+      },
+      "chute": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion": [
+      [
+        69,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        25,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        22,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.947,
+    "f1_macro_classes_presentes": 0.912,
+    "par_classe": {
+      "marche": {
+        "precision": 1.0,
+        "rappel": 0.938,
+        "f1": 0.968,
+        "support": 32
+      },
+      "course": {
+        "precision": 0.75,
+        "rappel": 1.0,
+        "f1": 0.857,
+        "support": 6
+      },
+      "immobile": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "chute": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion": [
+      [
+        30,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.694,
+    "f1_macro_classes_presentes": 0.495,
+    "par_classe": {
+      "marche": {
+        "precision": 0.559,
+        "rappel": 1.0,
+        "f1": 0.717,
+        "support": 19
+      },
+      "course": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 6
+      },
+      "immobile": {
+        "precision": 1.0,
+        "rappel": 0.625,
+        "f1": 0.769,
+        "support": 24
+      },
+      "chute": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion": [
+      [
+        19,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "validation_croisee": {
+    "accuracy": 0.662,
+    "f1_macro_classes_presentes": 0.629,
+    "par_classe": {
+      "marche": {
+        "precision": 0.802,
+        "rappel": 0.675,
+        "f1": 0.733,
+        "support": 120
+      },
+      "course": {
+        "precision": 0.509,
+        "rappel": 0.763,
+        "f1": 0.611,
+        "support": 38
+      },
+      "immobile": {
+        "precision": 0.543,
+        "rappel": 0.543,
+        "f1": 0.543,
+        "support": 46
+      },
+      "chute": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion": [
+      [
+        81,
+        21,
+        18,
+        0
+      ],
+      [
+        6,
+        29,
+        3,
+        0
+      ],
+      [
+        14,
+        7,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}
